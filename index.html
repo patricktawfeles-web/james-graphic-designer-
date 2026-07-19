@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جيمس عماد | مصمم هويات بصرية وصانع فيديو بالذكاء الاصطناعي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        'jblack': '#0f0f11',
+        'jgraphite': '#151518',
+        'jgraphite2': '#23232a',
+        'jgold': '#d4af37',
+        'jgold-light': '#e8c85a',
+        'jgold-dark': '#b8961f',
+        'jchampagne': '#dfcfb7',
+      },
+      fontFamily: {
+        'cairo': ['Cairo', 'sans-serif'],
+        'tajawal': ['Tajawal', 'sans-serif'],
+      },
+    }
+  }
+}
+</script>
+</head>
+<body class="bg-jblack text-white font-cairo">
+
+<!-- ==================== HEADER ==================== -->
+<header id="header" class="fixed top-0 left-0 right-0 z-[1000] px-5 lg:px-[5%] py-4 flex justify-between items-center transition-all duration-500">
+  <a href="#" class="flex items-center gap-3 no-underline">
+    <img src="WhatsApp Image 2026-07-18 at 1.07.03 AM (2).jpeg" alt="Logo" class="w-11 h-11 rounded-full object-contain border-2 border-jgold" onerror="handleImageError(this, 'JE Logo', '#151518')">
+    <span class="text-xl font-black gold-gradient-text">جيمس عماد</span>
+  </a>
+  <nav class="hidden md:block">
+    <ul class="flex list-none gap-8 items-center">
+      <li><a href="#hero" class="text-jchampagne/80 hover:text-jgold text-[0.95rem] font-semibold transition-colors duration-300 relative after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-[2px] after:bg-jgold after:transition-all after:duration-300 hover:after:w-full">الرئيسية</a></li>
+      <li><a href="#about" class="text-jchampagne/80 hover:text-jgold text-[0.95rem] font-semibold transition-colors duration-300 relative after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-[2px] after:bg-jgold after:transition-all after:duration-300 hover:after:w-full">عني</a></li>
+      <li><a href="#skills" class="text-jchampagne/80 hover:text-jgold text-[0.95rem] font-semibold transition-colors duration-300 relative after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-[2px] after:bg-jgold after:transition-all after:duration-300 hover:after:w-full">مهاراتي</a></li>
+      <li><a href="#portfolio" class="text-jchampagne/80 hover:text-jgold text-[0.95rem] font-semibold transition-colors duration-300 relative after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-[2px] after:bg-jgold after:transition-all after:duration-300 hover:after:w-full">أعمالي</a></li>
+      <li><a href="#contact" class="text-jchampagne/80 hover:text-jgold text-[0.95rem] font-semibold transition-colors duration-300 relative after:content-[''] after:absolute after:bottom-0 after:right-0 after:w-0 after:h-[2px] after:bg-jgold after:transition-all after:duration-300 hover:after:w-full">تواصل</a></li>
+    </ul>
+  </nav>
+  <div id="menuToggle" class="md:hidden flex flex-col gap-[5px] cursor-pointer z-[1001] p-1" onclick="toggleNav()">
+    <span class="w-7 h-[2px] bg-jgold rounded transition-all duration-300" id="bar1"></span>
+    <span class="w-7 h-[2px] bg-jgold rounded transition-all duration-300" id="bar2"></span>
+    <span class="w-7 h-[2px] bg-jgold rounded transition-all duration-300" id="bar3"></span>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div id="mobileNav" class="nav-mobile fixed top-0 right-0 w-[75%] max-w-[300px] h-screen bg-jblack/98 backdrop-blur-2xl border-l border-jgold/10 z-[999] flex flex-col items-center justify-center gap-8 md:hidden">
+  <a href="#hero" class="text-jchampagne text-lg font-bold hover:text-jgold transition-colors" onclick="closeNav()">الرئيسية</a>
+  <a href="#about" class="text-jchampagne text-lg font-bold hover:text-jgold transition-colors" onclick="closeNav()">عني</a>
+  <a href="#skills" class="text-jchampagne text-lg font-bold hover:text-jgold transition-colors" onclick="closeNav()">مهاراتي</a>
+  <a href="#portfolio" class="text-jchampagne text-lg font-bold hover:text-jgold transition-colors" onclick="closeNav()">أعمالي</a>
+  <a href="#contact" class="text-jchampagne text-lg font-bold hover:text-jgold transition-colors" onclick="closeNav()">تواصل</a>
+</div>
+
+<!-- ==================== HERO SECTION ==================== -->
+<section id="hero" class="min-h-screen flex items-center px-5 lg:px-[5%] pt-28 pb-16 relative overflow-hidden">
+  <div class="absolute inset-0 hero-bg-glow pointer-events-none" style="background: radial-gradient(ellipse at 20% 50%, rgba(212,175,55,0.03) 0%, transparent 50%), radial-gradient(ellipse at 80% 50%, rgba(212,175,55,0.02) 0%, transparent 50%);"></div>
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="particle absolute w-1 h-1 bg-jgold/30 rounded-full" style="top:10%;left:20%;animation-duration:8s;"></div>
+    <div class="particle absolute w-1 h-1 bg-jgold/30 rounded-full" style="top:30%;right:15%;animation-duration:10s;animation-delay:1s;"></div>
+    <div class="particle absolute w-1 h-1 bg-jgold/30 rounded-full" style="bottom:20%;left:30%;animation-duration:7s;animation-delay:2s;"></div>
+    <div class="particle absolute w-1 h-1 bg-jgold/30 rounded-full" style="top:60%;right:25%;animation-duration:9s;animation-delay:0.5s;"></div>
+    <div class="particle absolute w-1 h-1 bg-jgold/30 rounded-full" style="bottom:40%;right:40%;animation-duration:11s;animation-delay:1.5s;"></div>
+  </div>
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center max-w-[1400px] mx-auto w-full relative z-10">
+    <div class="order-2 lg:order-1 text-center lg:text-right">
+      <div class="inline-block px-5 py-2 bg-jgold/10 border border-jgold/30 rounded-full text-jgold text-sm font-semibold mb-6 animate-[fadeInUp_0.8s_ease_forwards]">
+        <i class="fa-solid fa-palette ml-2"></i>مصمم هويات بصرية &middot; صانع فيديو بالـ AI
+      </div>
+      <h1 class="text-[clamp(1.8rem,4vw,3.2rem)] font-black leading-relaxed mb-5 animate-[fadeInUp_0.8s_ease_0.2s_forwards] opacity-0">
+        من الفكرة إلى التحفة البصرية.. نصنع هويتك لتترك <span class="gold-gradient-text">أثراً لا يُنسى</span>
+      </h1>
+      <p class="text-[clamp(0.95rem,1.8vw,1.15rem)] text-jchampagne/70 font-normal leading-[2] mb-10 max-w-[550px] mx-auto lg:mx-0 lg:mr-0 animate-[fadeInUp_0.8s_ease_0.4s_forwards] opacity-0">
+        جيمس عماد - مصمم هويات بصرية وصانع فيديو بالذكاء الاصطناعي بخبرة تفوق ٣ سنوات.
+      </p>
+      <div class="flex gap-5 flex-wrap justify-center lg:justify-start animate-[fadeInUp_0.8s_ease_0.6s_forwards] opacity-0">
+        <a href="#portfolio" class="px-8 py-3.5 bg-gradient-to-l from-jgold to-jgold-dark text-jblack rounded-xl font-bold text-base inline-flex items-center gap-2 shadow-[0_4px_20px_rgba(212,175,55,0.3)] hover:-translate-y-1 hover:shadow-[0_8px_35px_rgba(212,175,55,0.5)] transition-all duration-400">
+          استكشف أعمالي <i class="fa-solid fa-arrow-left"></i>
+        </a>
+        <a href="https://wa.me/201273317502?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%AC%D9%8A%D9%85%D8%B3%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D8%A7%D9%84%D8%AD%D8%B2%20%D9%88%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" class="px-8 py-3.5 bg-transparent text-jgold border-2 border-jgold rounded-xl font-bold text-base inline-flex items-center gap-2 hover:bg-jgold/10 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(212,175,55,0.2)] transition-all duration-400">
+          ابدأ مشروعك الآن <i class="fa-solid fa-paper-plane"></i>
+        </a>
+      </div>
+    </div>
+    <div class="order-1 lg:order-2 flex justify-center animate-[fadeInUp_0.8s_ease_0.3s_forwards] opacity-0">
+      <div class="relative w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] lg:w-[380px] lg:h-[380px]">
+        <div class="absolute -inset-[5px] rounded-full avatar-glow opacity-60" style="background: conic-gradient(from 0deg, #d4af37, transparent, #d4af37, transparent, #d4af37);"></div>
+        <div class="absolute inset-[3px] rounded-full overflow-hidden bg-jgraphite">
+          <img src="WhatsApp Image 2026-07-18 at 1.07.00 AM.jpeg" alt="جيمس عماد" class="w-full h-full object-cover" onerror="handleImageError(this, 'جيمس عماد', '#151518')">
+        </div>
+        <div class="absolute -inset-5 rounded-full border border-jgold/15 avatar-ring"></div>
+        <div class="absolute -inset-10 rounded-full border border-jgold/8 avatar-ring-2"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ABOUT SECTION ==================== -->
+<section id="about" class="py-20 lg:py-28 px-5 lg:px-[5%] bg-jgraphite relative">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="inline-block px-5 py-1.5 bg-jgold/8 border border-jgold/20 rounded-full text-jgold text-xs font-semibold tracking-wider mb-4">من أنا؟</span>
+      <h2 class="text-[clamp(1.7rem,3.5vw,2.7rem)] font-black mb-3">عني <span class="gold-gradient-text">ومسيرتي</span></h2>
+      <div class="w-20 h-[3px] bg-gradient-to-r from-transparent via-jgold to-transparent mx-auto rounded"></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+      <div class="glass-card rounded-2xl p-8 lg:p-10 hover:shadow-[0_10px_40px_rgba(212,175,55,0.08)] transition-all duration-400 reveal reveal-d1">
+        <h3 class="text-2xl font-extrabold text-jgold mb-5"><i class="fa-solid fa-user-tie ml-2"></i>من أنا؟</h3>
+        <p class="text-jchampagne/70 text-lg leading-[2] mb-4">أنا جيمس عماد، مصمم شغوف ببناء هويات بصرية قوية تترك أثراً في أذهان الجمهور. أؤمن بأن التصميم الجيد هو الذي يجمع بين الجمال البصري والوظيفية، ويحكي قصة العلامة التجارية بذكاء وإبداع.</p>
+        <p class="text-jchampagne/70 text-lg leading-[2] mb-8">أتخصص في إنشاء المواد الإعلانية العصرية وصناعة الفيديوهات الترويجية المبتكرة باستخدام أحدث تقنيات الذكاء الاصطناعي، مع خبرة تمتد لأكثر من ٣ سنوات في خدمة عملاء محليين ودوليين.</p>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="text-center py-3 px-2 bg-jgold/5 rounded-xl border border-jgold/10">
+            <span class="block text-2xl font-black text-jgold">+٣</span>
+            <span class="text-xs text-jchampagne/60 mt-1 block">سنوات خبرة</span>
+          </div>
+          <div class="text-center py-3 px-2 bg-jgold/5 rounded-xl border border-jgold/10">
+            <span class="block text-2xl font-black text-jgold">+١٠٠</span>
+            <span class="text-xs text-jchampagne/60 mt-1 block">مشروع منجز</span>
+          </div>
+          <div class="text-center py-3 px-2 bg-jgold/5 rounded-xl border border-jgold/10">
+            <span class="block text-2xl font-black text-jgold">+٥٠</span>
+            <span class="text-xs text-jchampagne/60 mt-1 block">عميل سعيد</span>
+          </div>
+        </div>
+      </div>
+      <div class="relative pr-10 reveal reveal-d2">
+        <div class="absolute right-[14px] top-0 bottom-0 w-[2px] timeline-line"></div>
+        <div class="relative mb-10 p-6 lg:p-8 glass-card rounded-2xl hover:border-jgold/30 hover:-translate-x-1 hover:shadow-[0_10px_40px_rgba(212,175,55,0.08)] transition-all duration-400">
+          <div class="absolute -right-[33px] top-8 w-3.5 h-3.5 bg-jgold rounded-full border-[3px] border-jgraphite shadow-[0_0_15px_rgba(212,175,55,0.5)]"></div>
+          <span class="inline-block px-4 py-1 bg-jgold/10 rounded-full text-jgold text-sm font-bold mb-3"><i class="fa-regular fa-calendar ml-1"></i>٢٠٢٣ - حتى الآن</span>
+          <h4 class="text-lg font-bold mb-2">مصمم جرافيك مستقل</h4>
+          <p class="text-jchampagne/60 text-[0.95rem] leading-[1.9]">تصميم الهويات البصرية المتكاملة، بوسترات السوشيال ميديا الإعلانية، وصناعة الفيديوهات الترويجية المبتكرة بالذكاء الاصطناعي لعملاء محليين ودوليين.</p>
+        </div>
+        <div class="relative mb-10 p-6 lg:p-8 glass-card rounded-2xl hover:border-jgold/30 hover:-translate-x-1 hover:shadow-[0_10px_40px_rgba(212,175,55,0.08)] transition-all duration-400">
+          <div class="absolute -right-[33px] top-8 w-3.5 h-3.5 bg-jgold rounded-full border-[3px] border-jgraphite shadow-[0_0_15px_rgba(212,175,55,0.5)]"></div>
+          <span class="inline-block px-4 py-1 bg-jgold/10 rounded-full text-jgold text-sm font-bold mb-3"><i class="fa-solid fa-bolt ml-1"></i>المهارات المكتسبة</span>
+          <h4 class="text-lg font-bold mb-2">خبرة واسعة في التصميم والتقنية</h4>
+          <p class="text-jchampagne/60 text-[0.95rem] leading-[1.9]">إتقان أدوات التصميم الاحترافية، تطوير استراتيجيات بصرية فعّالة، واستخدام تقنيات الذكاء الاصطناعي في إنتاج محتوى بصري متميز يتجاوز توقعات العملاء.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SKILLS SECTION ==================== -->
+<section id="skills" class="py-20 lg:py-28 px-5 lg:px-[5%] relative">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="inline-block px-5 py-1.5 bg-jgold/8 border border-jgold/20 rounded-full text-jgold text-xs font-semibold tracking-wider mb-4"><i class="fa-solid fa-star ml-1"></i>القدرات</span>
+      <h2 class="text-[clamp(1.7rem,3.5vw,2.7rem)] font-black mb-3">مهاراتي <span class="gold-gradient-text">الإبداعية</span></h2>
+      <div class="w-20 h-[3px] bg-gradient-to-r from-transparent via-jgold to-transparent mx-auto rounded"></div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="group glass-card rounded-2xl p-8 text-center hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 relative overflow-hidden reveal reveal-d1">
+        <div class="absolute top-0 left-0 right-0 h-[3px] skill-top-line"></div>
+        <div class="w-[70px] h-[70px] mx-auto mb-5 bg-jgold/8 border border-jgold/20 rounded-2xl flex items-center justify-center text-2xl text-jgold group-hover:bg-jgold/15 group-hover:border-jgold group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(212,175,55,0.2)] transition-all duration-400"><i class="fa-solid fa-fingerprint"></i></div>
+        <h3 class="text-base font-bold mb-2">تصميم الشعارات والهويات</h3>
+        <p class="text-jchampagne/50 text-sm leading-relaxed">إنشاء هويات بصرية متكاملة تعكس روح العلامة التجارية وتترك انطباعاً لا يُنسى.</p>
+      </div>
+      <div class="group glass-card rounded-2xl p-8 text-center hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 relative overflow-hidden reveal reveal-d2">
+        <div class="absolute top-0 left-0 right-0 h-[3px] skill-top-line"></div>
+        <div class="w-[70px] h-[70px] mx-auto mb-5 bg-jgold/8 border border-jgold/20 rounded-2xl flex items-center justify-center text-2xl text-jgold group-hover:bg-jgold/15 group-hover:border-jgold group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(212,175,55,0.2)] transition-all duration-400"><i class="fa-solid fa-images"></i></div>
+        <h3 class="text-base font-bold mb-2">تصاميم السوشيال ميديا</h3>
+        <p class="text-jchampagne/50 text-sm leading-relaxed">بوسترات إعلانية جذابة وتصاميم سوشيال ميديا احترافية تزيد من التفاعل.</p>
+      </div>
+      <div class="group glass-card rounded-2xl p-8 text-center hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 relative overflow-hidden reveal reveal-d3">
+        <div class="absolute top-0 left-0 right-0 h-[3px] skill-top-line"></div>
+        <div class="w-[70px] h-[70px] mx-auto mb-5 bg-jgold/8 border border-jgold/20 rounded-2xl flex items-center justify-center text-2xl text-jgold group-hover:bg-jgold/15 group-hover:border-jgold group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(212,175,55,0.2)] transition-all duration-400"><i class="fa-solid fa-robot"></i></div>
+        <h3 class="text-base font-bold mb-2">إنتاج الفيديو بالـ AI</h3>
+        <p class="text-jchampagne/50 text-sm leading-relaxed">صناعة فيديوهات ترويجية مبتكرة بأحدث تقنيات الذكاء الاصطناعي بأعلى جودة.</p>
+      </div>
+      <div class="group glass-card rounded-2xl p-8 text-center hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 relative overflow-hidden reveal reveal-d4">
+        <div class="absolute top-0 left-0 right-0 h-[3px] skill-top-line"></div>
+        <div class="w-[70px] h-[70px] mx-auto mb-5 bg-jgold/8 border border-jgold/20 rounded-2xl flex items-center justify-center text-2xl text-jgold group-hover:bg-jgold/15 group-hover:border-jgold group-hover:scale-110 group-hover:shadow-[0_0_25px_rgba(212,175,55,0.2)] transition-all duration-400"><i class="fa-solid fa-lightbulb"></i></div>
+        <h3 class="text-base font-bold mb-2">التفكير الإبداعي</h3>
+        <p class="text-jchampagne/50 text-sm leading-relaxed">حلول إبداعية مبتكرة تتجاوز التوقعات مع التواصل الفعّال لفهم احتياجات العميل.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PORTFOLIO SECTION ==================== -->
+<section id="portfolio" class="py-20 lg:py-28 px-5 lg:px-[5%] bg-jgraphite relative">
+  <div class="max-w-[1300px] mx-auto">
+    <div class="text-center mb-14 reveal">
+      <span class="inline-block px-5 py-1.5 bg-jgold/8 border border-jgold/20 rounded-full text-jgold text-xs font-semibold tracking-wider mb-4"><i class="fa-solid fa-briefcase ml-1"></i>الأعمال</span>
+      <h2 class="text-[clamp(1.7rem,3.5vw,2.7rem)] font-black mb-3">معرض أعمالي <span class="gold-gradient-text">الفاخر</span></h2>
+      <div class="w-20 h-[3px] bg-gradient-to-r from-transparent via-jgold to-transparent mx-auto rounded"></div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex justify-center gap-3 mb-14 flex-wrap reveal">
+      <button class="tab-btn active px-7 py-2.5 bg-jgraphite2/80 border border-jgold/10 rounded-full text-jchampagne/70 text-sm font-semibold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:border-jgold hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all duration-400" data-filter="all">الكل</button>
+      <button class="tab-btn px-7 py-2.5 bg-jgraphite2/80 border border-jgold/10 rounded-full text-jchampagne/70 text-sm font-semibold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:border-jgold hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all duration-400" data-filter="logos">هويات وشعارات</button>
+      <button class="tab-btn px-7 py-2.5 bg-jgraphite2/80 border border-jgold/10 rounded-full text-jchampagne/70 text-sm font-semibold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:border-jgold hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all duration-400" data-filter="ads">تصاميم إعلانية</button>
+      <button class="tab-btn px-7 py-2.5 bg-jgraphite2/80 border border-jgold/10 rounded-full text-jchampagne/70 text-sm font-semibold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:border-jgold hover:shadow-[0_4px_20px_rgba(212,175,55,0.3)] transition-all duration-400" data-filter="video">فيديو ترويجي</button>
+    </div>
+
+    <!-- Portfolio Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="portfolioGrid">
+
+      <!-- Shariqi Aura -->
+      <div class="portfolio-card group glass-card rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 reveal reveal-d1" data-category="logos">
+        <div class="relative w-full h-[260px] overflow-hidden cursor-pointer" onclick="openPortfolioModal('shariqi-aura')">
+          <img src="WhatsApp Image 2026-07-18 at 1.07.02 AM (5).jpeg" alt="Shariqi Aura" class="w-full h-full object-cover card-img-zoom" onerror="handleImageError(this, 'Shariqi Aura - شعار أزياء فاخرة', '#1a2e1a')">
+          <div class="absolute inset-0 bg-gradient-to-t from-jblack/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end justify-center pb-5">
+            <span class="px-5 py-2 bg-jgold/90 text-jblack text-sm font-bold rounded-lg translate-y-5 group-hover:translate-y-0 transition-transform duration-400"><i class="fa-solid fa-eye ml-1"></i>عرض التصميم</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <span class="inline-block px-3 py-1 bg-jgold/8 rounded-full text-jgold text-xs font-semibold mb-2"><i class="fa-solid fa-pen-nib ml-1"></i>شعار</span>
+          <h3 class="text-base font-bold mb-2">Shariqi Aura - شعار أزياء فاخرة</h3>
+          <p class="text-jchampagne/50 text-sm leading-relaxed mb-4">شعار فاخر على خلفية خضراء داكنة مع غزال ذهبي يجسد الفخامة والأناقة.</p>
+          <button onclick="openWhatsApp('Shariqi Aura - شعار أزياء فاخرة')" class="w-full py-3 bg-gradient-to-l from-jgold/10 to-jgold/5 border border-jgold/25 rounded-xl text-jgold text-sm font-bold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:shadow-[0_6px_25px_rgba(212,175,55,0.3)] transition-all duration-400 flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i>طلب تصميم مماثل
+          </button>
+        </div>
+      </div>
+
+      <!-- Skyline Real -->
+      <div class="portfolio-card group glass-card rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 reveal reveal-d2" data-category="logos">
+        <div class="relative w-full h-[260px] overflow-hidden cursor-pointer" onclick="openPortfolioModal('skyline-real')">
+          <img src="WhatsApp Image 2026-07-18 at 1.07.02 AM (2).jpeg" alt="Skyline Real" class="w-full h-full object-cover card-img-zoom" onerror="handleImageError(this, 'Skyline Real - شعار شركة عقارية', '#18182a')">
+          <div class="absolute inset-0 bg-gradient-to-t from-jblack/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end justify-center pb-5">
+            <span class="px-5 py-2 bg-jgold/90 text-jblack text-sm font-bold rounded-lg translate-y-5 group-hover:translate-y-0 transition-transform duration-400"><i class="fa-solid fa-eye ml-1"></i>عرض التصميم</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <span class="inline-block px-3 py-1 bg-jgold/8 rounded-full text-jgold text-xs font-semibold mb-2"><i class="fa-solid fa-pen-nib ml-1"></i>شعار</span>
+          <h3 class="text-base font-bold mb-2">Skyline Real - شعار شركة عقارية</h3>
+          <p class="text-jchampagne/50 text-sm leading-relaxed mb-4">شعار احترافي يعكس الثقة والاحترافية مع خطوط هندسية نظيفة.</p>
+          <button onclick="openWhatsApp('Skyline Real - شعار شركة عقارية')" class="w-full py-3 bg-gradient-to-l from-jgold/10 to-jgold/5 border border-jgold/25 rounded-xl text-jgold text-sm font-bold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:shadow-[0_6px_25px_rgba(212,175,55,0.3)] transition-all duration-400 flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i>طلب تصميم مماثل
+          </button>
+        </div>
+      </div>
+
+      <!-- Devolment -->
+      <div class="portfolio-card group glass-card rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 reveal reveal-d3" data-category="logos">
+        <div class="relative w-full h-[260px] overflow-hidden cursor-pointer" onclick="openPortfolioModal('devolment')">
+          <img src="WhatsApp Image 2026-07-18 at 1.07.02 AM (3).jpeg" alt="Devolment" class="w-full h-full object-cover card-img-zoom" onerror="handleImageError(this, 'Devolment - شعار شركة تطوير', '#1a1a20')">
+          <div class="absolute inset-0 bg-gradient-to-t from-jblack/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end justify-center pb-5">
+            <span class="px-5 py-2 bg-jgold/90 text-jblack text-sm font-bold rounded-lg translate-y-5 group-hover:translate-y-0 transition-transform duration-400"><i class="fa-solid fa-eye ml-1"></i>عرض التصميم</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <span class="inline-block px-3 py-1 bg-jgold/8 rounded-full text-jgold text-xs font-semibold mb-2"><i class="fa-solid fa-pen-nib ml-1"></i>شعار</span>
+          <h3 class="text-base font-bold mb-2">Devolment - شعار شركة تطوير</h3>
+          <p class="text-jchampagne/50 text-sm leading-relaxed mb-4">شعار عصري يجمع بين البساطة والقوة بصريّاً مع لمسات معمارية.</p>
+          <button onclick="openWhatsApp('Devolment - شعار شركة تطوير')" class="w-full py-3 bg-gradient-to-l from-jgold/10 to-jgold/5 border border-jgold/25 rounded-xl text-jgold text-sm font-bold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:shadow-[0_6px_25px_rgba(212,175,55,0.3)] transition-all duration-400 flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i>طلب تصميم مماثل
+          </button>
+        </div>
+      </div>
+
+      <!-- Vertex Technologies -->
+      <div class="portfolio-card group glass-card rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 reveal reveal-d4" data-category="logos">
+        <div class="relative w-full h-[260px] overflow-hidden cursor-pointer" onclick="openPortfolioModal('vertex-tech')">
+          <img src="WhatsApp Image 2026-07-18 at 1.07.02 AM (4).jpeg" alt="Vertex Technologies" class="w-full h-full object-cover card-img-zoom" onerror="handleImageError(this, 'Vertex Technologies - موكاب جداري', '#15151f')">
+          <div class="absolute inset-0 bg-gradient-to-t from-jblack/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end justify-center pb-5">
+            <span class="px-5 py-2 bg-jgold/90 text-jblack text-sm font-bold rounded-lg translate-y-5 group-hover:translate-y-0 transition-transform duration-400"><i class="fa-solid fa-eye ml-1"></i>عرض التصميم</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <span class="inline-block px-3 py-1 bg-jgold/8 rounded-full text-jgold text-xs font-semibold mb-2"><i class="fa-solid fa-pen-nib ml-1"></i>شعار</span>
+          <h3 class="text-base font-bold mb-2">Vertex Technologies - موكاب جداري 3D</h3>
+          <p class="text-jchampagne/50 text-sm leading-relaxed mb-4">عرض موكاب فاخر لشعار شركة تقنية على جدار ثلاثي الأبعاد.</p>
+          <button onclick="openWhatsApp('Vertex Technologies - موكاب جداري 3D')" class="w-full py-3 bg-gradient-to-l from-jgold/10 to-jgold/5 border border-jgold/25 rounded-xl text-jgold text-sm font-bold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:shadow-[0_6px_25px_rgba(212,175,55,0.3)] transition-all duration-400 flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i>طلب تصميم مماثل
+          </button>
+        </div>
+      </div>
+
+      <!-- Green Leaf -->
+      <div class="portfolio-card group glass-card rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 reveal reveal-d1" data-category="logos">
+        <div class="relative w-full h-[260px] overflow-hidden cursor-pointer" onclick="openPortfolioModal('green-leaf')">
+          <img src="WhatsApp Image 2026-07-18 at 1.07.02 AM (6).jpeg" alt="Green Leaf" class="w-full h-full object-cover card-img-zoom" onerror="handleImageError(this, 'Green Leaf - شعار عضوي', '#1a2a1a')">
+          <div class="absolute inset-0 bg-gradient-to-t from-jblack/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end justify-center pb-5">
+            <span class="px-5 py-2 bg-jgold/90 text-jblack text-sm font-bold rounded-lg translate-y-5 group-hover:translate-y-0 transition-transform duration-400"><i class="fa-solid fa-eye ml-1"></i>عرض التصميم</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <span class="inline-block px-3 py-1 bg-jgold/8 rounded-full text-jgold text-xs font-semibold mb-2"><i class="fa-solid fa-pen-nib ml-1"></i>شعار</span>
+          <h3 class="text-base font-bold mb-2">Green Leaf Estd 2025 - شعار عضوي</h3>
+          <p class="text-jchampagne/50 text-sm leading-relaxed mb-4">شعار أنيق يجمع بين الطبيعة والحداثة بتصميم نظيف ومميز.</p>
+          <button onclick="openWhatsApp('Green Leaf Estd 2025 - شعار عضوي')" class="w-full py-3 bg-gradient-to-l from-jgold/10 to-jgold/5 border border-jgold/25 rounded-xl text-jgold text-sm font-bold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:shadow-[0_6px_25px_rgba(212,175,55,0.3)] transition-all duration-400 flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i>طلب تصميم مماثل
+          </button>
+        </div>
+      </div>
+
+      <!-- James Emad Logo -->
+      <div class="portfolio-card group glass-card rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 reveal reveal-d2" data-category="logos">
+        <div class="relative w-full h-[260px] overflow-hidden cursor-pointer" onclick="openPortfolioModal('james-emad')">
+          <img src="WhatsApp Image 2026-07-18 at 1.07.03 AM (2).jpeg" alt="James Emad Logo" class="w-full h-full object-cover card-img-zoom" onerror="handleImageError(this, 'James Emad - الشعار الشخصي', '#0f0f11')">
+          <div class="absolute inset-0 bg-gradient-to-t from-jblack/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end justify-center pb-5">
+            <span class="px-5 py-2 bg-jgold/90 text-jblack text-sm font-bold rounded-lg translate-y-5 group-hover:translate-y-0 transition-transform duration-400"><i class="fa-solid fa-eye ml-1"></i>عرض التصميم</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <span class="inline-block px-3 py-1 bg-jgold/8 rounded-full text-jgold text-xs font-semibold mb-2"><i class="fa-solid fa-pen-nib ml-1"></i>شعار</span>
+          <h3 class="text-base font-bold mb-2">James Emad - الشعار الشخصي</h3>
+          <p class="text-jchampagne/50 text-sm leading-relaxed mb-4">مونوغرام أبيض على خلفية سوداء يجسد الهوية البصرية الأنيقة والمحترفة.</p>
+          <button onclick="openWhatsApp('James Emad - الشعار الشخصي')" class="w-full py-3 bg-gradient-to-l from-jgold/10 to-jgold/5 border border-jgold/25 rounded-xl text-jgold text-sm font-bold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:shadow-[0_6px_25px_rgba(212,175,55,0.3)] transition-all duration-400 flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i>طلب تصميم مماثل
+          </button>
+        </div>
+      </div>
+
+      <!-- Flame Burger -->
+      <div class="portfolio-card group glass-card rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 reveal reveal-d3" data-category="ads">
+        <div class="relative w-full h-[260px] overflow-hidden cursor-pointer" onclick="openPortfolioModal('flame-burger')">
+          <img src="WhatsApp Image 2026-07-18 at 1.07.02 AM.jpeg" alt="Flame Burger" class="w-full h-full object-cover card-img-zoom" onerror="handleImageError(this, 'Flame Burger - بوستر برجر', '#2a1508')">
+          <div class="absolute inset-0 bg-gradient-to-t from-jblack/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end justify-center pb-5">
+            <span class="px-5 py-2 bg-jgold/90 text-jblack text-sm font-bold rounded-lg translate-y-5 group-hover:translate-y-0 transition-transform duration-400"><i class="fa-solid fa-eye ml-1"></i>عرض التصميم</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <span class="inline-block px-3 py-1 bg-jgold/8 rounded-full text-jgold text-xs font-semibold mb-2"><i class="fa-solid fa-rectangle-ad ml-1"></i>تصميم إعلاني</span>
+          <h3 class="text-base font-bold mb-2">Flame Burger - بوستر برجر احترافي</h3>
+          <p class="text-jchampagne/50 text-sm leading-relaxed mb-4">تصميم إعلاني واقعي لبرجر شهي مع خلفية نارية تثير الشهية.</p>
+          <button onclick="openWhatsApp('Flame Burger - بوستر برجر احترافي')" class="w-full py-3 bg-gradient-to-l from-jgold/10 to-jgold/5 border border-jgold/25 rounded-xl text-jgold text-sm font-bold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:shadow-[0_6px_25px_rgba(212,175,55,0.3)] transition-all duration-400 flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i>طلب تصميم مماثل
+          </button>
+        </div>
+      </div>
+
+      <!-- Modern Coffee -->
+      <div class="portfolio-card group glass-card rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 reveal reveal-d4" data-category="ads">
+        <div class="relative w-full h-[260px] overflow-hidden cursor-pointer" onclick="openPortfolioModal('modern-coffee')">
+          <img src="WhatsApp Image 2026-07-18 at 1.07.03 AM (1).jpeg" alt="Modern Coffee" class="w-full h-full object-cover card-img-zoom" onerror="handleImageError(this, 'Modern Coffee - قائمة قهوة', '#2a1f18')">
+          <div class="absolute inset-0 bg-gradient-to-t from-jblack/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end justify-center pb-5">
+            <span class="px-5 py-2 bg-jgold/90 text-jblack text-sm font-bold rounded-lg translate-y-5 group-hover:translate-y-0 transition-transform duration-400"><i class="fa-solid fa-eye ml-1"></i>عرض التصميم</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <span class="inline-block px-3 py-1 bg-jgold/8 rounded-full text-jgold text-xs font-semibold mb-2"><i class="fa-solid fa-rectangle-ad ml-1"></i>تصميم إعلاني</span>
+          <h3 class="text-base font-bold mb-2">Modern Coffee - قائمة قهوة</h3>
+          <p class="text-jchampagne/50 text-sm leading-relaxed mb-4">تصميم جمالي peach/beige أنيق مع تأثير رش مميز للقهوة.</p>
+          <button onclick="openWhatsApp('Modern Coffee - قائمة قهوة مميزة')" class="w-full py-3 bg-gradient-to-l from-jgold/10 to-jgold/5 border border-jgold/25 rounded-xl text-jgold text-sm font-bold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:shadow-[0_6px_25px_rgba(212,175,55,0.3)] transition-all duration-400 flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i>طلب تصميم مماثل
+          </button>
+        </div>
+      </div>
+
+      <!-- VX Lux Logistics -->
+      <div class="portfolio-card group glass-card rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 reveal reveal-d1" data-category="ads">
+        <div class="relative w-full h-[260px] overflow-hidden cursor-pointer" onclick="openPortfolioModal('vx-lux')">
+          <img src="WhatsApp Image 2026-07-18 at 1.07.02 AM (1).jpeg" alt="VX Lux Logistics" class="w-full h-full object-cover card-img-zoom" onerror="handleImageError(this, 'VX Lux Logistics - بانر لوجستي', '#121a22')">
+          <div class="absolute inset-0 bg-gradient-to-t from-jblack/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-end justify-center pb-5">
+            <span class="px-5 py-2 bg-jgold/90 text-jblack text-sm font-bold rounded-lg translate-y-5 group-hover:translate-y-0 transition-transform duration-400"><i class="fa-solid fa-eye ml-1"></i>عرض التصميم</span>
+          </div>
+        </div>
+        <div class="p-6">
+          <span class="inline-block px-3 py-1 bg-jgold/8 rounded-full text-jgold text-xs font-semibold mb-2"><i class="fa-solid fa-rectangle-ad ml-1"></i>تصميم إعلاني</span>
+          <h3 class="text-base font-bold mb-2">VX Lux Logistics - بانر لوجستي فاخر</h3>
+          <p class="text-jchampagne/50 text-sm leading-relaxed mb-4">بانر احترافي لشركة لوجستيات يعرض شاحنة على طريق سريع بتصميم فاخر.</p>
+          <button onclick="openWhatsApp('VX Lux Logistics - بانر لوجستي فاخر')" class="w-full py-3 bg-gradient-to-l from-jgold/10 to-jgold/5 border border-jgold/25 rounded-xl text-jgold text-sm font-bold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:shadow-[0_6px_25px_rgba(212,175,55,0.3)] transition-all duration-400 flex items-center justify-center gap-2">
+            <i class="fa-brands fa-whatsapp"></i>طلب تصميم مماثل
+          </button>
+        </div>
+      </div>
+
+      <!-- AI Video -->
+      <div class="portfolio-card group glass-card rounded-2xl overflow-hidden hover:-translate-y-2 hover:shadow-[0_20px_50px_rgba(212,175,55,0.12)] transition-all duration-400 reveal reveal-d2" data-category="video">
+        <div class="relative w-full h-[260px] overflow-hidden cursor-pointer" onclick="openVideoModal()">
+          <img src="WhatsApp Image 2026-07-18 at 1.07.02 AM (1).jpeg" alt="فيديو ترويجي AI" class="w-full h-full object-cover card-img-zoom" onerror="handleImageError(this, 'فيديو ترويجي بالذكاء الاصطناعي', '#121a22')">
+          <div class="absolute inset-0 bg-jblack/50"></div>
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70px] h-[70px] bg-jgold/90 rounded-full flex items-center justify-center z-10 play-pulse shadow-[0_0_30px_rgba(212,175,55,0.4)]">
+            <i class="fa-solid fa-play text-jblack text-xl mr-[-2px]"></i>
+          </div>
+        </div>
+        <div class="p-6">
+          <span class="inline-block px-3 py-1 bg-jgold/8 rounded-full text-jgold text-xs font-semibold mb-2"><i class="fa-solid fa-film ml-1"></i>فيديو ترويجي</span>
+          <h3 class="text-base font-bold mb-2">إنتاج فيديو ترويجي بالذكاء الاصطناعي</h3>
+          <p class="text-jchampagne/50 text-sm leading-relaxed mb-4">شاهد عينات من إنتاجاتنا الفيديوية المبتكرة بأحدث تقنيات الـ AI.</p>
+          <button onclick="openVideoModal()" class="w-full py-3 bg-gradient-to-l from-jgold/10 to-jgold/5 border border-jgold/25 rounded-xl text-jgold text-sm font-bold cursor-pointer hover:bg-gradient-to-l hover:from-jgold hover:to-jgold-dark hover:text-jblack hover:shadow-[0_6px_25px_rgba(212,175,55,0.3)] transition-all duration-400 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-circle-play"></i>شاهد العرض التوضيحي
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PORTFOLIO DETAIL MODAL ==================== -->
+<div class="portfolio-modal" id="portfolioModal">
+  <div class="portfolio-modal-card">
+    <button onclick="closePortfolioModal()" class="portfolio-modal-close"><i class="fa-solid fa-xmark"></i></button>
+    <img id="modalImage" src="" alt="" class="portfolio-modal-img">
+    <div class="portfolio-modal-body">
+      <span id="modalCategory" class="portfolio-modal-category"></span>
+      <h3 id="modalTitle" class="portfolio-modal-title"></h3>
+      <p id="modalDescription" class="portfolio-modal-desc"></p>
+      <div id="modalTags" class="portfolio-modal-tags"></div>
+      <button id="modalCta" class="portfolio-modal-cta">
+        <i class="fa-brands fa-whatsapp text-xl"></i> طلب تصميم مماثل عبر واتساب
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== VIDEO MODAL ==================== -->
+<div class="video-overlay" id="videoModal">
+  <div class="glass-card border border-jgold/20 rounded-3xl p-10 sm:p-14 text-center max-w-[560px] w-full relative animate-[fadeInUp_0.4s_ease]">
+    <button onclick="closeVideoModal()" class="absolute top-4 left-4 w-9 h-9 bg-jgold/10 border border-jgold/30 rounded-full text-jgold text-lg flex items-center justify-center hover:bg-jgold hover:text-jblack transition-all duration-300 cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+    <div class="w-[90px] h-[90px] mx-auto mb-6 bg-jgold/10 border-2 border-jgold rounded-full flex items-center justify-center play-pulse">
+      <i class="fa-solid fa-play text-jgold text-3xl mr-[-3px]"></i>
+    </div>
+    <h3 class="text-2xl font-extrabold text-jgold mb-4">الفيديوهات الترويجية</h3>
+    <p class="text-jchampagne/60 text-base leading-[1.9] mb-8">لمشاهدة الفيديوهات كاملة والحجز، اضغط للتواصل السريع مع جيمس مباشرة.</p>
+    <a href="https://wa.me/201273317502?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%AC%D9%8A%D9%85%D8%B3%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B7%D9%84%D8%A7%D8%B9%20%D8%B9%D9%84%D9%89%20%D9%81%D9%8A%D8%AF%D9%8A%D9%88%D9%87%D8%A7%D8%AA%D9%83%20%D8%A7%D9%84%D8%AA%D8%B1%D9%88%D9%8A%D8%AC%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%AD%D8%AC%D8%B2%20%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9." target="_blank" class="w-full py-4 bg-gradient-to-l from-jgold to-jgold-dark text-jblack rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(212,175,55,0.3)] hover:-translate-y-1 hover:shadow-[0_8px_35px_rgba(212,175,55,0.5)] transition-all duration-400 no-underline">
+      <i class="fa-brands fa-whatsapp text-lg"></i> اضغط للتواصل عبر واتساب
+    </a>
+  </div>
+</div>
+
+<!-- ==================== CONTACT SECTION ==================== -->
+<section id="contact" class="py-20 lg:py-28 px-5 lg:px-[5%] relative">
+  <div class="max-w-[1200px] mx-auto">
+    <div class="text-center mb-16 reveal">
+      <span class="inline-block px-5 py-1.5 bg-jgold/8 border border-jgold/20 rounded-full text-jgold text-xs font-semibold tracking-wider mb-4"><i class="fa-solid fa-envelope ml-1"></i>تواصل معنا</span>
+      <h2 class="text-[clamp(1.5rem,3vw,2.4rem)] font-black mb-3">هل أنت مستعد لتطوير علامتك التجارية؟ <span class="gold-gradient-text">تواصل معنا الآن</span></h2>
+      <div class="w-20 h-[3px] bg-gradient-to-r from-transparent via-jgold to-transparent mx-auto rounded"></div>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14">
+      <div class="glass-card rounded-2xl p-8 lg:p-10 hover:border-jgold/25 hover:shadow-[0_10px_40px_rgba(212,175,55,0.08)] transition-all duration-400 reveal reveal-d1">
+        <h3 class="text-xl font-extrabold text-jgold mb-8"><i class="fa-solid fa-address-card ml-2"></i>معلومات التواصل</h3>
+        <div class="space-y-6">
+          <div class="flex items-center gap-4 group/item">
+            <div class="w-12 h-12 bg-jgold/8 border border-jgold/20 rounded-xl flex items-center justify-center text-jgold text-lg group-hover/item:bg-jgold/15 group-hover/item:border-jgold transition-all duration-300"><i class="fa-brands fa-whatsapp"></i></div>
+            <div>
+              <span class="block text-sm text-jchampagne/50 mb-0.5">واتساب</span>
+              <span class="font-bold text-white" dir="ltr">+20 1273317502</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 group/item">
+            <div class="w-12 h-12 bg-jgold/8 border border-jgold/20 rounded-xl flex items-center justify-center text-jgold text-lg group-hover/item:bg-jgold/15 group-hover/item:border-jgold transition-all duration-300"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <span class="block text-sm text-jchampagne/50 mb-0.5">البريد الإلكتروني</span>
+              <span class="font-bold text-white">james.emad@email.com</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 group/item">
+            <div class="w-12 h-12 bg-jgold/8 border border-jgold/20 rounded-xl flex items-center justify-center text-jgold text-lg group-hover/item:bg-jgold/15 group-hover/item:border-jgold transition-all duration-300"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <span class="block text-sm text-jchampagne/50 mb-0.5">الموقع</span>
+              <span class="font-bold text-white">القاهرة، مصر</span>
+            </div>
+          </div>
+        </div>
+        <div class="mt-10 pt-8 border-t border-jgold/10">
+          <p class="text-jchampagne/40 text-sm leading-relaxed"><i class="fa-solid fa-quote-right ml-1 text-jgold/40"></i> نؤمن بأن كل علامة تجارية تستحق هوية بصرية فريدة تعكس رؤيتها وتترك أثراً دائماً في أذهان عملائها.</p>
+        </div>
+      </div>
+      <div class="glass-card rounded-2xl p-8 lg:p-10 hover:border-jgold/25 hover:shadow-[0_10px_40px_rgba(212,175,55,0.08)] transition-all duration-400 reveal reveal-d2">
+        <h3 class="text-xl font-extrabold text-jgold mb-8"><i class="fa-solid fa-paper-plane ml-2"></i>احجز مشروعك الآن</h3>
+        <form id="bookingForm" onsubmit="return handleBookingForm(event)">
+          <div class="mb-5">
+            <label class="block text-sm font-semibold text-jchampagne/60 mb-2">الاسم / اسم الشركة</label>
+            <input type="text" id="formName" required placeholder="أدخل اسمك أو اسم شركتك" class="w-full px-5 py-3.5 bg-jgraphite2/80 border border-jgold/10 rounded-xl text-white text-sm font-cairo placeholder:text-jchampagne/30 focus:outline-none focus:border-jgold/40 focus:shadow-[0_0_15px_rgba(212,175,55,0.1)] transition-all duration-300">
+          </div>
+          <div class="mb-5">
+            <label class="block text-sm font-semibold text-jchampagne/60 mb-2">الخدمة المطلوبة</label>
+            <select id="formService" required class="w-full px-5 py-3.5 bg-jgraphite2/80 border border-jgold/10 rounded-xl text-white text-sm font-cairo focus:outline-none focus:border-jgold/40 focus:shadow-[0_0_15px_rgba(212,175,55,0.1)] transition-all duration-300 appearance-none cursor-pointer" style="background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23d4af37' d='M6 8L1 3h10z'/%3E%3C/svg%3E&quot;); background-repeat: no-repeat; background-position: left 16px center;">
+              <option value="" disabled selected class="bg-jgraphite text-jchampagne/40">اختر الخدمة</option>
+              <option value="تصميم شعار وهوية بصرية" class="bg-jgraphite">تصميم شعار وهوية بصرية</option>
+              <option value="تصميم بوسترات سوشيال ميديا" class="bg-jgraphite">تصميم بوسترات سوشيال ميديا</option>
+              <option value="إنتاج فيديو ترويجي بالذكاء الاصطناعي" class="bg-jgraphite">إنتاج فيديو ترويجي بالذكاء الاصطناعي</option>
+              <option value="تصميم موكاب (Mockup)" class="bg-jgraphite">تصميم موكاب (Mockup)</option>
+              <option value="خدمة متكاملة" class="bg-jgraphite">خدمة متكاملة</option>
+            </select>
+          </div>
+          <div class="mb-6">
+            <label class="block text-sm font-semibold text-jchampagne/60 mb-2">تفاصيل المشروع ومتطلباته</label>
+            <textarea id="formDetails" required rows="4" placeholder="اكتب تفاصيل مشروعك هنا..." class="w-full px-5 py-3.5 bg-jgraphite2/80 border border-jgold/10 rounded-xl text-white text-sm font-cairo placeholder:text-jchampagne/30 focus:outline-none focus:border-jgold/40 focus:shadow-[0_0_15px_rgba(212,175,55,0.1)] transition-all duration-300 resize-none"></textarea>
+          </div>
+          <button type="submit" class="w-full py-4 bg-gradient-to-l from-jgold to-jgold-dark text-jblack rounded-xl font-bold text-base inline-flex items-center justify-center gap-2 shadow-[0_4px_20px_rgba(212,175,55,0.3)] hover:-translate-y-1 hover:shadow-[0_8px_35px_rgba(212,175,55,0.5)] transition-all duration-400 cursor-pointer">
+            <i class="fa-brands fa-whatsapp text-lg"></i> إرسال عبر واتساب
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="py-12 px-5 lg:px-[5%] bg-jblack border-t border-jgold/8 text-center">
+  <div class="text-2xl font-black gold-gradient-text mb-4">جيمس عماد</div>
+  <p class="text-jchampagne/50 text-sm mb-1">مصمم هويات بصرية &middot; صانع فيديو بالذكاء الاصطناعي</p>
+  <div class="w-16 h-[2px] bg-jgold mx-auto my-6 rounded"></div>
+  <div class="flex justify-center gap-4 mb-6">
+    <a href="https://wa.me/201273317502" target="_blank" class="w-10 h-10 bg-jgold/8 border border-jgold/20 rounded-full flex items-center justify-center text-jgold hover:bg-jgold hover:text-jblack transition-all duration-300"><i class="fa-brands fa-whatsapp"></i></a>
+    <a href="mailto:james.emad@email.com" class="w-10 h-10 bg-jgold/8 border border-jgold/20 rounded-full flex items-center justify-center text-jgold hover:bg-jgold hover:text-jblack transition-all duration-300"><i class="fa-solid fa-envelope"></i></a>
+  </div>
+  <p class="text-jchampagne/30 text-xs">&copy; ٢٠٢٦ جيمس عماد. جميع الحقوق محفوظة.</p>
+</footer>
+
+<!-- ==================== FLOATING WHATSAPP ==================== -->
+<a href="https://wa.me/201273317502?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%8A%D8%A7%20%D8%AC%D9%8A%D9%85%D8%B3%D8%8C%20%D8%A3%D9%88%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%D9%83%20%D8%A7%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%D9%8A%D8%A9." target="_blank" class="wa-pulse fixed bottom-7 left-7 z-[999] w-[60px] h-[60px] bg-[#25D366] rounded-full flex items-center justify-center shadow-[0_4px_25px_rgba(37,211,102,0.4)] hover:scale-110 hover:shadow-[0_6px_35px_rgba(37,211,102,0.6)] transition-all duration-400 no-underline" aria-label="تواصل عبر واتساب">
+  <i class="fa-brands fa-whatsapp text-white text-3xl"></i>
+</a>
+
+<script src="main.js"></script>
+</body>
+</html>
